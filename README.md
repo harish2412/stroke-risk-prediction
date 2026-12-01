@@ -36,6 +36,9 @@ stroke-prediction/
 
 Metrics reported: Accuracy, Precision, Recall, F1-score (with special focus on the stroke class), ROC–AUC, and confusion matrices.
 
+## Results
+The Support Vector Classifier gave the best balance on the stroke class. It reached a ROC-AUC of 76.16% and a sensitivity of 79.17%. These numbers come from the model comparison in `report/final_report.pdf`.
+
 ## Environment Setup
 Requires Python 3.9+. Install dependencies using:
 
@@ -61,8 +64,10 @@ jupyter notebook
 - Confusion matrices and ROC curves for all models.
 - Final discussion and evaluation in `reports/final_report.pdf`.
 
-## Author
+## Authors
+This was a two-person group project for IE 7275 Data Mining in Engineering at Northeastern University.
 - Harish Padmanabhan
+- Ragul Narayanan Magesh
 
 ## License
 This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
