@@ -1,68 +1,49 @@
 # Stroke Risk Prediction
 
-This project applies classical machine learning models to predict stroke occurrence from demographic and clinical data.
+Predicts whether a patient will have a stroke from demographic and clinical data. Six classic machine learning models are trained and compared, with a focus on catching the rare stroke cases.
 
-## Repository Structure
-```
-stroke-prediction/
-│
-├── data/
-│   └── Stroke_dataset.csv        # dataset used for training/evaluation
-│
-├── notebooks/
-│   └── Stroke_Prediction.ipynb   # main Jupyter notebook (code and results)
-│
-├── reports/
-│   └── final_report.pdf          # final project report (summary of results)
-│
-├── README.md
-├── requirements.txt
-├── LICENSE
-└── .gitignore
-```
+## About the project
 
-## Dataset
-- **File**: `Stroke_dataset.csv` (in `data/`)
-- Contains demographic and clinical features (e.g., age, BMI, hypertension) and a binary target column indicating stroke occurrence.
-- The notebook expects this exact file name and path.
+The dataset is heavily imbalanced. Only 249 of the 5,110 patients in `data/Stroke_dataset.csv` had a stroke. A model can look accurate by predicting "no stroke" for everyone, so we judged models on how well they found the stroke cases.
 
-## Models Implemented
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- XGBoost
-- KNN
-- Support Vector Classifier (SVC)
+## How it works
 
-Metrics reported: Accuracy, Precision, Recall, F1-score (with special focus on the stroke class), ROC–AUC, and confusion matrices.
+**Data.** Each row has gender, age, hypertension, heart disease, marital status, work type, residence type, average glucose level, BMI, smoking status, and the stroke label.
+
+**Preparation.** Missing BMI values are filled with the mean and missing smoking status with the most common value. Categorical columns are encoded. The data is split 67/33 into train and test, and features are standardized. The training set is then oversampled so both classes are the same size.
+
+**Models.** Logistic Regression, Decision Tree, Random Forest, XGBoost, K-Nearest Neighbors, and a linear Support Vector Classifier. Each is scored on accuracy, sensitivity, specificity, F1, and ROC-AUC, with confusion matrices.
 
 ## Results
 The Support Vector Classifier gave the best balance on the stroke class. It reached a ROC-AUC of 76.16% and a sensitivity of 79.17%. These numbers come from the model comparison in `report/final_report.pdf`.
 
-## Environment Setup
-Requires Python 3.9+. Install dependencies using:
+## Tech
+
+- Python, pandas, and NumPy
+- scikit-learn, imbalanced-learn, and XGBoost
+- Matplotlib and seaborn
+- Jupyter
+
+## How to run
 
 ```bash
+python -m venv .venv
+.venv\Scripts\activate        # on macOS or Linux use source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-## Running the Project
-1. Clone the repo and create a virtual environment.
-2. Ensure `data/Stroke_dataset.csv` exists in the correct folder.
-3. Launch Jupyter and run the notebook:
-
-```bash
 jupyter lab
-# or
-jupyter notebook
 ```
 
-4. Open `notebooks/Stroke_Prediction.ipynb` and run all cells.
+Open `notebook/Stroke_Prediction.ipynb` and run all cells.
 
-## Outputs
-- Model performance comparison (tables and plots).
-- Confusion matrices and ROC curves for all models.
-- Final discussion and evaluation in `reports/final_report.pdf`.
+## Project structure
+
+```
+data/Stroke_dataset.csv           Dataset
+notebook/Stroke_Prediction.ipynb  Cleaning, modeling, and evaluation
+report/final_report.pdf           Final report
+requirements.txt
+LICENSE
+```
 
 ## Authors
 This was a two-person group project for IE 7275 Data Mining in Engineering at Northeastern University.
@@ -70,4 +51,5 @@ This was a two-person group project for IE 7275 Data Mining in Engineering at No
 - Ragul Narayanan Magesh
 
 ## License
-This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
+
+MIT. See [LICENSE](LICENSE).
